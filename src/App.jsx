@@ -35,44 +35,93 @@ export default function App(){
   // Utilisation de useState pour le plateau pour déclencher un nouveau rendu à chaque changement
 
   const [board, setBoard] = useState(Array(9).fill(null))
-
-  const [isX, setIsX] = useState(true)
-  const winner = getWinner(board)
   
+  
+  
+  const [isX, setIsX] = useState(true)
+  // Initialisation à O de X et O
+  const [scores, setScores]= useState([0,0])
+  const winner = getWinner(board)
   // Retoune true si chaque élément du tableau est "truthy"
   // c-à-d ni null, undefined, ni une chaine vide
   const isDraw = !winner && board.every(Boolean)
-
+  
   function reset(){
     setBoard(Array(9).fill(null)) 
     setIsX(true) 
   }
-
-  function handleClick(i){
+  
+  // function getComputer(board) {
+  //   const case0 = board.map((c,i) => c ? null : i).filter(i => i !== null)
+  //   return case0[Math.floor(Math.random() * case0.length)]
+  // }
+  
+  
+  
+  function handleClick(i){    
   // est ce qu'il n'y a pas déjà klk chose
   if(board[i] || winner) return
-
-    // Est-ce qu'il y a un vainqueur
+  // Est-ce qu'il y a un vainqueur
   // copie le tableau (constante state ) pour pouvoir le MODIFIER
-    const newBoard = [...board]
-    newBoard[i] =  isX ? 'X' : '0'
-    setBoard(newBoard)
-    setIsX(!isX)
+  const newBoard = [...board]
+  newBoard[i] =  isX ? 'X' : '0'
+
+
+  setBoard(newBoard)
+  setIsX(false)
+ 
+  if(winner) return
+
+  setTimeout(()=> {
+    const empty = newBoard
+    .map((c,i) => c ? null : i).filter(i => i !== null)
+
+    if (empty.length === 0)
+      return
+
+    const randomIndex= empty[Math.floor(Math.random() * empty.length)]
+    const boardAfterComputer = [...newBoard]
+    boardAfterComputer[randomIndex] = "O"
+    
+    setBoard(boardAfterComputer)
+    setIsX(true)
+  },500)
+
+  
+
+
+const newWinner =getWinner(newBoard)
+
+if(newWinner === "X"){
+  setScores(s => [s[0] + 1, s[1]])
+} else if (newWinner === "O"){
+  setScores(s => [s[0], s[1] + 1])
+}
+
+
+
   }
+
+ 
 
 
   return(
     
     <div className="game">
       <h1>Tic Tac Toe</h1>
+      <p className="score">
+        Score X: {scores[0]} <br/>
+        Score: {scores[1]}
+      </p>
       <p className="status">
         {winner 
         ?<span>Gagnant: <img className="status-img" src={winner === 'X' ? '/cross.png': '/circle.png'}/> </span>
         : isDraw ? "Match nul!"
         : <span>Tour du joueur: <img className="status-img" src={isX ?  '/cross.png': '/circle.png'}/> </span>
-        }
+      }
 
       </p>
+  
       <div className="board">
         {board.map((cell,i) =>(
           <button key={i} className="cell" onClick={() => handleClick(i)}>
@@ -87,3 +136,6 @@ export default function App(){
     
   )
 }
+
+
+
