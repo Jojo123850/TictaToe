@@ -80,27 +80,24 @@ export default function App(){
       return
 
     const randomIndex= empty[Math.floor(Math.random() * empty.length)]
-    const boardAfterComputer = [...newBoard]
-    boardAfterComputer[randomIndex] = "O"
+    const boardComputer = [...newBoard]
+    boardComputer[randomIndex] = 'O'
     
-    setBoard(boardAfterComputer)
-    setIsX(true)
-  },500)
+    setBoard(boardComputer)
+    setIsX(true) 
+        const newWinner = getWinner(boardComputer)
+        
+        if(newWinner === "X"){
+          setScores(s => [s[0] + 1, s[1]])
+        } else if (newWinner === "O"){
+          setScores(s => [s[0], s[1] + 1])
+        }
+      },500)
+  }
 
   
 
 
-const newWinner =getWinner(newBoard)
-
-if(newWinner === "X"){
-  setScores(s => [s[0] + 1, s[1]])
-} else if (newWinner === "O"){
-  setScores(s => [s[0], s[1] + 1])
-}
-
-
-
-  }
 
  
 
@@ -111,7 +108,7 @@ if(newWinner === "X"){
       <h1>Tic Tac Toe</h1>
       <p className="score">
         Score X: {scores[0]} <br/>
-        Score: {scores[1]}
+        Score O: {scores[1]}
       </p>
       <p className="status">
         {winner 
